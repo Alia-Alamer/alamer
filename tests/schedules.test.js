@@ -1,0 +1,30 @@
+import {describe, it, expect} from 'vitest';
+import {daysUntil} from "../src/logic/schedules.js";
+
+describe("daysUntil", function () {
+    const today = new Date(2027, 0, 10, 15, 30); //10.01.2027 15:30
+
+
+    it("gibt 0 zurück, wenn der Termin heute ist", function(){
+        expect(daysUntil("2027-01-10", today)).toBe(0);
+    });
+
+    it("gibt 1 zurück, wenn der Termin morgen ist", function(){
+        expect(daysUntil("2027-01-11", today)).toBe(1);
+    });
+
+    it("gibt -1 zurück, wenn der termin gestern war", function(){
+        expect(daysUntil("2027-01-09", today)).toBe(-1);
+    });
+
+    it("gibt 30 zurück, wenn der Termin in 30 Tagen ist", function(){
+        expect(daysUntil("2027-02-09", today)).toBe(30);
+    });
+
+    it("ignoriert die Uhrzeit von today", function(){
+        const late = new Date(2027, 0, 10, 23, 59);
+        const early = new Date(2027, 0, 10, 0, 1);
+        expect(daysUntil("2027-01-11", late)).toBe(1);
+        expect(daysUntil("2027-01-11", early)).toBe(1);
+    });
+});
