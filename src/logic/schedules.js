@@ -20,3 +20,18 @@ export function daysUntil(date, today) {
   const msPerDay = 24 * 60 * 60 * 1000;
   return Math.round((target - start) / msPerDay);
 }
+
+// berechnet  Lernstunden pro Tag bis zum Termin.
+export function hoursPerDay(entry, today) {
+  const days = daysUntil(entry.date, today);
+
+  if (days < 0) {
+    return 0;
+  }
+
+  if (days === 0) {
+    return entry.hours;
+  }
+
+  return Math.round((entry.hours / days) * 100) / 100;
+}
