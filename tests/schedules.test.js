@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import {daysUntil} from "../src/logic/schedules.js";
+import {daysUntil, hoursPerDay} from "../src/logic/schedules.js";
 
 describe("daysUntil", function () {
     const today = new Date(2027, 0, 10, 15, 30); //10.01.2027 15:30
@@ -28,3 +28,22 @@ describe("daysUntil", function () {
         expect(daysUntil("2027-01-11", early)).toBe(1);
     });
 });
+
+// describe("hoursPerDay", function(){
+//     const today = new Date(2027, 0, 10, 12, 0);
+
+//     it("teilt die Stunden auf die verbleibenden Tage auf", function(){
+//         const entry = {id: 1, type: "exam", subject:"CD", date: "2027-01-15", hours:10};
+//         expect(hoursPerDay(entry, today)).toBe(2);
+//     });
+
+//     it("gibt alle Stunden zurück, wenn der Termin heute ist", function () {
+//         const entry = { id: 3, type: "task", subject: "CD", date: "2027-01-10", hours: 4 };
+//         expect(hoursPerDay(entry, today)).toBe(4);
+//     });
+
+//     it("gibt 0 zurück, wenn der Termin vorbei ist", function () {
+//         const entry = { id: 4, type: "task", subject: "CD", date: "2027-01-05", hours: 4 };
+//         expect(hoursPerDay(entry, today)).toBe(0);
+//     });
+// });
