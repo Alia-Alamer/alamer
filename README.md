@@ -196,6 +196,47 @@ Sobald automatische Deployments vorhanden sind, sollte das Rollback ebenfalls au
 
 ---
 
+## Docker
+
+Die App kann als Docker-Image gebaut und mit Nginx ausgeliefert werden.
+
+### Voraussetzung
+
+Docker Desktop muss installiert und gestartet sein.
+
+### Image bauen
+
+```bash
+docker build -t alamer .
+```
+
+### Container starten
+
+```bash
+docker run -p 8080:80 alamer
+```
+
+Die App ist dann unter [http://localhost:8080](http://localhost:8080) erreichbar.
+
+### Docker Compose (optional)
+
+Alternativ kannst du Docker Compose verwenden:
+
+```bash
+docker compose up --build
+```
+
+Die App läuft ebenfalls unter [http://localhost:8080](http://localhost:8080).
+
+### Dockerfile
+
+Das Dockerfile verwendet einen Multi-Stage-Build:
+
+1. **Stage 1 (`builder`)**: Baut die App mit Node.js 20 und Vite.
+2. **Stage 2 (`nginx:alpine`)**: Serviert das fertige `dist/`-Verzeichnis mit Nginx.
+
+Dadurch enthält das finale Image nur das Nötige und ist klein und schnell.
+
 ## Sicherheit
 
 Aktuell umgesetzt:
@@ -262,9 +303,9 @@ Damit ist `npm audit` ein weiteres **Quality Gate** neben den Tests und der Cove
 
 ### Noch offen
 
-- [ ] Docker/Containerisierung
-- [ ] Multi-Stage Dockerfile
-- [ ] Container-Build in der Pipeline
+- [x] Docker/Containerisierung
+- [x] Multi-Stage Dockerfile
+- [x] Container-Build in der Pipeline
 - [x] `npm audit` und Security-Gate in der Pipeline
 - [ ] Automatisches Deployment
 - [ ] Pipeline-Badge im README (sobald GitHub-Username/Repository bekannt)
