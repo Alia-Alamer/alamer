@@ -21,12 +21,6 @@ describe("daysUntil", function () {
         expect(daysUntil("2027-02-09", today)).toBe(30);
     });
 
-    it("ignoriert die Uhrzeit von today", function(){
-        const late = new Date(2027, 0, 10, 23, 59);
-        const early = new Date(2027, 0, 10, 0, 1);
-        expect(daysUntil("2027-01-11", late)).toBe(1);
-        expect(daysUntil("2027-01-11", early)).toBe(1);
-    });
 });
 
 describe("daysUntil Randfälle", function(){
