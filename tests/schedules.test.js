@@ -29,6 +29,12 @@ describe("daysUntil", function () {
     });
 });
 
+describe("daysUntil Randfälle", function(){
+    it("throws einen Fehler, wenn das Datum ungültig ist", function(){
+        expect(() => daysUntil("2027/01/15", new Date())).toThrow();
+    })
+})
+
 describe("hoursPerDay", function(){
     const today = new Date(2027, 0, 10, 12, 0);
 
@@ -47,3 +53,11 @@ describe("hoursPerDay", function(){
         expect(hoursPerDay(entry, today)).toBe(0);
     });
 });
+
+describe("hoursPerDay Randfälle", function(){
+    it("throws einen Fehler, wenn die Stunden negativ sind", function(){
+        const today = new Date(2027, 0, 10, 12, 0);
+        const entry = {id: 5, type: "task", subject: "CD", date: "2027-01-15", hours:-10};
+        expect(hoursPerDay(entry, today)).toBe(0);
+    });
+})

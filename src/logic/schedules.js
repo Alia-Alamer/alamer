@@ -23,6 +23,10 @@ export function daysUntil(date, today) {
 
 // berechnet  Lernstunden pro Tag bis zum Termin.
 export function hoursPerDay(entry, today) {
+  if(entry.hours < 0){
+    return 0;
+  }
+  
   const days = daysUntil(entry.date, today);
 
   if (days < 0) {
