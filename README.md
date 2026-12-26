@@ -202,12 +202,29 @@ Aktuell umgesetzt:
 
 - Keine Secrets oder Zugangsdaten im Repository.
 - `npm ci` statt `npm install` für reproduzierbare Builds.
+- `npm audit` als Security Gate in der CI-Pipeline.
 
-Geplant:
+### Dependency-Scanning und Security Gate
 
-- `npm audit` in der Pipeline.
-- Dependency-Scanning mit `npm audit --audit-level=moderate`.
-- Security-Gate: Build stoppt bei kritischen Schwachstellen.
+In der Pipeline läuft automatisch ein Sicherheitsscan:
+
+```yaml
+- name: Run security audit
+  run: npm audit --audit-level=moderate
+```
+
+Dieser Befehl prüft alle installierten npm-Pakete auf bekannte Schwachstellen. Wird eine Schwachstelle mit dem Schweregrad **moderate** oder höher gefunden, schlägt der Schritt fehl und die gesamte Pipeline wird rot.
+
+Damit ist `npm audit` ein weiteres **Quality Gate** neben den Tests und der Coverage. Unsichere Abhängigkeiten können nicht auf `main` gelangen, solange die Pipeline den Merge blockiert.
+
+### Was npm audit nicht macht
+
+`npm audit` erkennt nur bereits öffentlich bekannte Schwachstellen in der npm-Datenbank. Eigenständige Sicherheitsprüfungen des eigenen Codes oder Penetrationstests sind damit nicht abgedeckt. Für dieses Übungsprojekt ist es jedoch ein sinnvoller und einfach integrierbarer erster Schritt.
+
+### Geplant
+
+- Eventuell Einschränkung auf bestimmte abhängige Pakete.
+- Optionale Erweiterung mit `npm audit fix` in einem separaten Workflow.
 
 ---
 
@@ -248,7 +265,7 @@ Geplant:
 - [ ] Docker/Containerisierung
 - [ ] Multi-Stage Dockerfile
 - [ ] Container-Build in der Pipeline
-- [ ] `npm audit` und Security-Gate in der Pipeline
+- [x] `npm audit` und Security-Gate in der Pipeline
 - [ ] Automatisches Deployment
 - [ ] Pipeline-Badge im README (sobald GitHub-Username/Repository bekannt)
 - [ ] Individueller Schwerpunkt festlegen und dokumentieren
